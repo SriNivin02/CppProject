@@ -9,7 +9,7 @@ using namespace std;
 
 // ===================== TEMPLATE =====================
 template <typename T>
-int findById(const vector<T>& list, const string& id) {
+int findById(vector<T>& list, string& id) {
     for (size_t i = 0; i < list.size(); i++) {
         if (list[i].getId() == id) return (int)i;
     }
@@ -29,11 +29,6 @@ public:
     string getId() const { return id; }
     string getName() const { return name; }
     string getLocation() const { return location; }
-
-    // Operator overloading
-    bool operator==(const Person& other) const {
-        return id == other.id;
-    }
 };
 
 // ===================== FARMER =====================
@@ -123,7 +118,7 @@ string classifySymptom(int level) {
     return "Unknown";
 }
 
-string classifySymptom(const string& symptom) {
+string classifySymptom(string& symptom) {
     if (symptom.find("rot") != string::npos || symptom.find("wilt") != string::npos)
         return "Critical";
     if (symptom.find("spot") != string::npos || symptom.find("yellow") != string::npos)
@@ -132,7 +127,7 @@ string classifySymptom(const string& symptom) {
 }
 
 // Recursion example: count critical reports
-int countCritical(const vector<DiseaseReport>& reports, int index = 0) {
+int countCritical(vector<DiseaseReport>& reports, int index = 0) {
     if (index >= (int)reports.size()) return 0;
     int add = (reports[index].severity == "Critical") ? 1 : 0;
     return add + countCritical(reports, index + 1);
@@ -200,7 +195,6 @@ int main() {
 
         int choice;
         cin >> choice;
-        cin.ignore();
 
         try {
             if (choice == 0) break;
@@ -208,7 +202,7 @@ int main() {
             // ---------- 1. Farmer Management ----------
             if (choice == 1) {
                 cout << "1.Add  2.Display  3.Search\nChoice: ";
-                int c; cin >> c; cin.ignore();
+                int c; cin >> c;
 
                 if (c == 1) {
                     string id, name, loc, crop;
@@ -219,7 +213,7 @@ int main() {
                     cout << "Name: "; getline(cin, name);
                     cout << "Location: "; getline(cin, loc);
                     cout << "Crop: "; getline(cin, crop);
-                    cout << "Acres: "; cin >> ac; cin.ignore();
+                    cout << "Acres: "; cin >> ac;
                     if (id.empty() || name.empty() || ac <= 0)
                         throw string("Invalid data!");
                     farmers.push_back(Farmer(id, name, loc, crop, ac));
@@ -240,7 +234,7 @@ int main() {
             // ---------- 2. Officer Management ----------
             else if (choice == 2) {
                 cout << "1.Add  2.Display\nChoice: ";
-                int c; cin >> c; cin.ignore();
+                int c; cin >> c;
                 if (c == 1) {
                     string id, name, loc, spec;
                     cout << "Officer ID: "; getline(cin, id);
@@ -268,7 +262,7 @@ int main() {
                 int fIdx = findById(farmers, fId);
                 if (fIdx == -1) throw string("Farmer not found!");
                 cout << "Symptoms: "; getline(cin, sym);
-                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev; cin.ignore();
+                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev;
                 string severity = (sev == 0) ? classifySymptom(sym) : classifySymptom(sev);
 
                 reports.push_back(DiseaseReport(rId, fId, farmers[fIdx].getCrop(),
