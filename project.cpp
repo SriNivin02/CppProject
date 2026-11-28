@@ -10,7 +10,7 @@ using namespace std;
 // ===================== TEMPLATE =====================
 template <typename T>
 int findById(vector<T>& list, string& id) {
-    for (size_t i = 0; i < list.size(); i++) {
+    for (int i = 0; i < list.size(); i++) {
         if (list[i].getId() == id) return (int)i;
     }
     return -1;
@@ -21,7 +21,11 @@ class Person {
 protected:
     string id, name, location;
 public:
-    Person(string i = "", string n = "", string l = "") : id(i), name(n), location(l) {}
+    Person(string i = "", string n = "", string l = "") {
+        id = i;
+        name = n;
+        location = l;
+    }
     virtual ~Person() {}
     virtual void show() const = 0;
     virtual void modify() = 0;
@@ -29,6 +33,7 @@ public:
     string getId() const { return id; }
     string getName() const { return name; }
     string getLocation() const { return location; }
+
 };
 
 // ===================== FARMER =====================
@@ -36,8 +41,10 @@ class Farmer : public Person {
     string crop;
     double acres;
 public:
-    Farmer(string i = "", string n = "", string l = "", string c = "", double a = 0)
-        : Person(i, n, l), crop(c), acres(a) {}
+    Farmer(string i = "", string n = "", string l = "", string c = "", double a = 0) : Person(i, n, l){
+            crop = c;
+            acres = a;
+        }
 
     string getCrop() const { return crop; }
     double getAcres() const { return acres; }
@@ -55,21 +62,15 @@ public:
         cout << "New Acres: "; cin >> acres; cin.ignore();
     }
 
-    // Friend function
-    friend void showFarmerSummary(const Farmer& f);
 };
-
-void showFarmerSummary(const Farmer& f) {
-    cout << "Summary -> " << f.name << " grows " << f.crop
-         << " on " << f.acres << " acres." << endl;
-}
 
 // ===================== OFFICER =====================
 class Officer : public Person {
     string specialty;
 public:
-    Officer(string i = "", string n = "", string l = "", string s = "")
-        : Person(i, n, l), specialty(s) {}
+    Officer(string i = "", string n = "", string l = "", string s = "") : Person(i, n, l) {
+            speciality = s;
+        }
 
     void show() const override {
         cout << "[Officer] ID: " << id << " | Name: " << name
@@ -166,14 +167,8 @@ void saveData() {
     cout << "Data saved successfully.\n";
 }
 
-void loadData() {
-    // Simple load (basic version)
-    cout << "Loading previous data (if available)...\n";
-}
-
 // ===================== MAIN =====================
 int main() {
-    loadData();
 
     cout << "=========================================================\n";
     cout << "   CROP DISEASE REPORTING & FARMER ADVISORY SYSTEM\n";
@@ -213,7 +208,7 @@ int main() {
                     cout << "Name: "; getline(cin, name);
                     cout << "Location: "; getline(cin, loc);
                     cout << "Crop: "; getline(cin, crop);
-                    cout << "Acres: "; cin >> ac;
+                    cout << "Acres: "; cin >> ac; cin.ignore();
                     if (id.empty() || name.empty() || ac <= 0)
                         throw string("Invalid data!");
                     farmers.push_back(Farmer(id, name, loc, crop, ac));
@@ -234,7 +229,7 @@ int main() {
             // ---------- 2. Officer Management ----------
             else if (choice == 2) {
                 cout << "1.Add  2.Display\nChoice: ";
-                int c; cin >> c;
+                int c; cin >> c; 
                 if (c == 1) {
                     string id, name, loc, spec;
                     cout << "Officer ID: "; getline(cin, id);
@@ -262,7 +257,7 @@ int main() {
                 int fIdx = findById(farmers, fId);
                 if (fIdx == -1) throw string("Farmer not found!");
                 cout << "Symptoms: "; getline(cin, sym);
-                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev;
+                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev; 
                 string severity = (sev == 0) ? classifySymptom(sym) : classifySymptom(sev);
 
                 reports.push_back(DiseaseReport(rId, fId, farmers[fIdx].getCrop(),
