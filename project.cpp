@@ -69,7 +69,7 @@ class Officer : public Person {
     string specialty;
 public:
     Officer(string i = "", string n = "", string l = "", string s = "") : Person(i, n, l) {
-            speciality = s;
+            specialty = s;
         }
 
     void show() const override {
@@ -190,6 +190,7 @@ int main() {
 
         int choice;
         cin >> choice;
+        cin.ignore();
 
         try {
             if (choice == 0) break;
@@ -197,7 +198,7 @@ int main() {
             // ---------- 1. Farmer Management ----------
             if (choice == 1) {
                 cout << "1.Add  2.Display  3.Search\nChoice: ";
-                int c; cin >> c;
+                int c; cin >> c; cin.ignore();
 
                 if (c == 1) {
                     string id, name, loc, crop;
@@ -257,7 +258,7 @@ int main() {
                 int fIdx = findById(farmers, fId);
                 if (fIdx == -1) throw string("Farmer not found!");
                 cout << "Symptoms: "; getline(cin, sym);
-                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev; 
+                cout << "Severity (1/2/3 or 0=auto): "; cin >> sev; cin.ignore(); 
                 string severity = (sev == 0) ? classifySymptom(sym) : classifySymptom(sev);
 
                 reports.push_back(DiseaseReport(rId, fId, farmers[fIdx].getCrop(),
